@@ -1,0 +1,329 @@
+<Window x:Class="BakeryWarehouse.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="🥖 Калькулятор булочек - Минихлебопекарня"
+        Height="750" Width="700"
+        MinHeight="600" MinWidth="600"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource MaterialDesignBackground}"
+        TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+        TextElement.FontWeight="Regular"
+        TextElement.FontSize="13"
+        TextOptions.TextFormattingMode="Ideal"
+        TextOptions.TextRenderingMode="Auto"
+        FontFamily="{materialDesign:MaterialDesignFont}"
+        ResizeMode="CanResize">
+    
+    <Window.Resources>
+        <!-- Градиент для заголовка -->
+        <LinearGradientBrush x:Key="HeaderGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#7B1FA2" Offset="0"/>
+            <GradientStop Color="#512DA8" Offset="1"/>
+        </LinearGradientBrush>
+        
+        <!-- Градиент для карточки результата -->
+        <LinearGradientBrush x:Key="ResultGradient" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#9C27B0" Offset="0"/>
+            <GradientStop Color="#7B1FA2" Offset="0.5"/>
+            <GradientStop Color="#673AB7" Offset="1"/>
+        </LinearGradientBrush>
+    </Window.Resources>
+    
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0">
+        <Grid Margin="20">
+            <StackPanel>
+                
+                <!-- Красивый заголовок -->
+                <materialDesign:Card Padding="0" Margin="0,0,0,24" 
+                                   materialDesign:ShadowAssist.ShadowDepth="Depth4"
+                                   materialDesign:RippleAssist.IsDisabled="True">
+                    <Grid>
+                        <Grid.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#7B1FA2" Offset="0"/>
+                                <GradientStop Color="#512DA8" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Grid.Background>
+                        <StackPanel Margin="24,20">
+                            <TextBlock Text="🥖" FontSize="42" Margin="0,0,0,8" HorizontalAlignment="Center"/>
+                            <TextBlock Text="Калькулятор булочек" 
+                                       FontSize="26" FontWeight="Bold" 
+                                       Foreground="White"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,0,0,4"/>
+                            <TextBlock Text="Минихлебопекарня" 
+                                       FontSize="14" 
+                                       Foreground="#E0E0E0"
+                                       HorizontalAlignment="Center"
+                                       Opacity="0.9"/>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+                
+                <!-- Информация о рецепте -->
+                <materialDesign:Card Padding="16" Margin="0,0,0,20" 
+                                   materialDesign:ShadowAssist.ShadowDepth="Depth1"
+                                   Background="{DynamicResource MaterialDesignPaper}">
+                    <StackPanel>
+                        <TextBlock Text="📋 Рецепт на 16 булочек" 
+                                   FontSize="15" FontWeight="SemiBold" 
+                                   Margin="0,0,0,12"
+                                   Foreground="{DynamicResource PrimaryHueMidBrush}"/>
+                        <UniformGrid Columns="2">
+                            <TextBlock Text="🥖 Мука: 0.5 кг" FontSize="12" Margin="0,2" Opacity="0.9"/>
+                            <TextBlock Text="🍞 Дрожжи: 0.01 кг" FontSize="12" Margin="0,2" Opacity="0.9"/>
+                            <TextBlock Text="🧂 Соль: 0.01 кг" FontSize="12" Margin="0,2" Opacity="0.9"/>
+                            <TextBlock Text="🍬 Сахар: 0.1 кг" FontSize="12" Margin="0,2" Opacity="0.9"/>
+                            <TextBlock Text="🥛 Молоко: 0.25 кг" FontSize="12" Margin="0,2" Opacity="0.9"/>
+                            <TextBlock Text="🍇 Изюм: 0.1 кг" FontSize="12" Margin="0,2" Opacity="0.9"/>
+                        </UniformGrid>
+                    </StackPanel>
+                </materialDesign:Card>
+                
+                <!-- Блок ввода компонентов -->
+                <materialDesign:Card Padding="20" Margin="0,0,0,20" 
+                                   materialDesign:ShadowAssist.ShadowDepth="Depth2">
+                    <StackPanel>
+                        <TextBlock Text="📦 Компоненты на складе" 
+                                   FontSize="18" FontWeight="SemiBold" 
+                                   Margin="0,0,0,16"/>
+                        
+                        <Grid Margin="0,0,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            
+                            <!-- Мука -->
+                            <materialDesign:Card Grid.Row="0" Grid.Column="0" 
+                                               Padding="14" Margin="0,0,6,10"
+                                               Background="{DynamicResource MaterialDesignPaper}"
+                                               materialDesign:ShadowAssist.ShadowDepth="Depth0">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="🥖" FontSize="16" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Мука" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBox x:Name="MukaTextBox" 
+                                             Text="0"
+                                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                             materialDesign:HintAssist.Hint="кг"
+                                             materialDesign:HintAssist.IsFloating="False"
+                                             FontSize="13"
+                                             Padding="10,8"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+                            
+                            <!-- Дрожжи -->
+                            <materialDesign:Card Grid.Row="0" Grid.Column="2" 
+                                               Padding="14" Margin="6,0,0,10"
+                                               Background="{DynamicResource MaterialDesignPaper}"
+                                               materialDesign:ShadowAssist.ShadowDepth="Depth0">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="🍞" FontSize="16" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Дрожжи" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBox x:Name="DrozhzhiTextBox" 
+                                             Text="0"
+                                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                             materialDesign:HintAssist.Hint="кг"
+                                             materialDesign:HintAssist.IsFloating="False"
+                                             FontSize="13"
+                                             Padding="10,8"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+                            
+                            <!-- Соль -->
+                            <materialDesign:Card Grid.Row="1" Grid.Column="0" 
+                                               Padding="14" Margin="0,0,6,10"
+                                               Background="{DynamicResource MaterialDesignPaper}"
+                                               materialDesign:ShadowAssist.ShadowDepth="Depth0">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="🧂" FontSize="16" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Соль" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBox x:Name="SolTextBox" 
+                                             Text="0"
+                                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                             materialDesign:HintAssist.Hint="кг"
+                                             materialDesign:HintAssist.IsFloating="False"
+                                             FontSize="13"
+                                             Padding="10,8"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+                            
+                            <!-- Сахар -->
+                            <materialDesign:Card Grid.Row="1" Grid.Column="2" 
+                                               Padding="14" Margin="6,0,0,10"
+                                               Background="{DynamicResource MaterialDesignPaper}"
+                                               materialDesign:ShadowAssist.ShadowDepth="Depth0">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="🍬" FontSize="16" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Сахар" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBox x:Name="SaharTextBox" 
+                                             Text="0"
+                                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                             materialDesign:HintAssist.Hint="кг"
+                                             materialDesign:HintAssist.IsFloating="False"
+                                             FontSize="13"
+                                             Padding="10,8"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+                            
+                            <!-- Молоко -->
+                            <materialDesign:Card Grid.Row="2" Grid.Column="0" 
+                                               Padding="14" Margin="0,0,6,0"
+                                               Background="{DynamicResource MaterialDesignPaper}"
+                                               materialDesign:ShadowAssist.ShadowDepth="Depth0">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="🥛" FontSize="16" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Молоко" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBox x:Name="MolokoTextBox" 
+                                             Text="0"
+                                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                             materialDesign:HintAssist.Hint="кг"
+                                             materialDesign:HintAssist.IsFloating="False"
+                                             FontSize="13"
+                                             Padding="10,8"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+                            
+                            <!-- Изюм -->
+                            <materialDesign:Card Grid.Row="2" Grid.Column="2" 
+                                               Padding="14" Margin="6,0,0,0"
+                                               Background="{DynamicResource MaterialDesignPaper}"
+                                               materialDesign:ShadowAssist.ShadowDepth="Depth0">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                        <TextBlock Text="🍇" FontSize="16" Margin="0,0,6,0"/>
+                                        <TextBlock Text="Изюм" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <TextBox x:Name="IzumTextBox" 
+                                             Text="0"
+                                             Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                             materialDesign:HintAssist.Hint="кг"
+                                             materialDesign:HintAssist.IsFloating="False"
+                                             FontSize="13"
+                                             Padding="10,8"/>
+                                </StackPanel>
+                            </materialDesign:Card>
+                        </Grid>
+                        
+                        <!-- Кнопка расчёта -->
+                        <Button x:Name="CalculateButton" 
+                                Content="✨ РАССЧИТАТЬ"
+                                Style="{StaticResource MaterialDesignRaisedButton}"
+                                HorizontalAlignment="Stretch"
+                                Height="50"
+                                Margin="0,16,0,0"
+                                Click="CalculateButton_Click"
+                                FontSize="16"
+                                FontWeight="Bold"
+                                materialDesign:ButtonProgressAssist.IsIndicatorVisible="False"
+                                materialDesign:RippleAssist.Feedback="Blue"/>
+                    </StackPanel>
+                </materialDesign:Card>
+                
+                <!-- Блок результата -->
+                <materialDesign:Card Padding="0" Margin="0,0,0,20" 
+                                   materialDesign:ShadowAssist.ShadowDepth="Depth4">
+                    <Grid>
+                        <Grid.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                <GradientStop Color="#9C27B0" Offset="0"/>
+                                <GradientStop Color="#7B1FA2" Offset="0.5"/>
+                                <GradientStop Color="#673AB7" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Grid.Background>
+                        <StackPanel Margin="24,20">
+                            <TextBlock Text="📊 РЕЗУЛЬТАТ РАСЧЁТА" 
+                                       FontSize="14" 
+                                       FontWeight="Medium"
+                                       Foreground="White"
+                                       Opacity="0.95"
+                                       Margin="0,0,0,16"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="Всего булочек" 
+                                               FontSize="12" 
+                                               Foreground="#E0E0E0"
+                                               Opacity="0.9"
+                                               Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="TotalBunsTextBlock" 
+                                               Text="—" 
+                                               FontSize="48" 
+                                               FontWeight="Bold"
+                                               Foreground="White"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="20,0,0,0">
+                                    <TextBlock Text="Партий" 
+                                               FontSize="12" 
+                                               Foreground="#E0E0E0"
+                                               Opacity="0.9"
+                                               Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="PartiesTextBlock" 
+                                               Text="—" 
+                                               FontSize="32" 
+                                               FontWeight="Bold"
+                                               Foreground="White"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+                
+                <!-- Детализация -->
+                <TextBlock Text="📈 Детализация по компонентам" 
+                           FontSize="16" 
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,12"
+                           Opacity="0.9"/>
+                
+                <StackPanel x:Name="DetailsStackPanel" Margin="0,0,0,16">
+                    <!-- Детали будут добавляться программно -->
+                </StackPanel>
+                
+                <!-- Кнопка сохранения -->
+                <Button x:Name="SaveButton" 
+                        Content="💾 Сохранить результат"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        HorizontalAlignment="Stretch"
+                        Height="45"
+                        Click="SaveButton_Click"
+                        IsEnabled="False"
+                        FontSize="14"
+                        FontWeight="Medium"
+                        Margin="0,0,0,12"/>
+                
+                <!-- Статус -->
+                <TextBlock x:Name="StatusTextBlock" 
+                           FontSize="12"
+                           Opacity="0.7"
+                           HorizontalAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,0"/>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Window>
+
